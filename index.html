@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الخدمات الإلكترونية</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* شريط التنقل العلوي الأزرق (الهيدر) */
+        .header-bar {
+            width: 100%;
+            background-color: #1d3557;
+            height: 65px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* حاوية الشعار المتطابقة على اليسار كما في الهاتف */
+        .logo-box {
+            background-color: white;
+            padding: 5px 8px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        /* تصميم لوجو E-LEARNING بالخيوط الثلاثية الملونة */
+        .logo-graphic {
+            width: 55px;
+            height: 38px;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        /* الخط الخارجي الأزرق */
+        .logo-graphic::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 24px solid transparent;
+            border-right: 24px solid transparent;
+            border-bottom: 24px solid #0056b3;
+        }
+
+        /* الخط الأوسط الأحمر والداخلي الأخضر */
+        .logo-graphic::after {
+            content: "";
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 19px solid transparent;
+            border-right: 19px solid transparent;
+            border-bottom: 19px solid #e63946;
+        }
+
+        /* المعين الرمادي وحرف الـ e */
+        .logo-center-e {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 16px;
+            height: 16px;
+            background-color: #9cb2c9;
+            z-index: 5;
+            border: 1px solid #1d3557;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-center-e::before {
+            content: "e";
+            transform: rotate(-45deg);
+            font-family: 'Arial', sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #1d3557;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        /* كلمة LEARNING أسفل اللوجو */
+        .logo-text {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 9px;
+            font-weight: bold;
+            color: #437ebb;
+            text-align: center;
+            line-height: 1;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-subtext {
+            font-size: 7px;
+            color: #437ebb;
+            font-weight: bold;
+            margin-top: 1px;
+        }
+
+        /* زر القائمة الثلاثي على اليمين */
+        .menu-btn {
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            margin-right: auto;
+        }
+
+        /* حاوية صفحة الاستعلام */
+        .search-container {
+            background-color: #ffffff;
+            width: 90%;
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            display: block;
+        }
+
+        .main-icon {
+            width: 120px;
+            height: 150px;
+            margin: 0 auto 20px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23333" stroke-width="1.5"><rect x="5" y="4" width="14" height="16" rx="2"/><path stroke="%23007bff" stroke-width="2" d="M9 11l2 2 4-4"/><path d="M9 7h6"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            position: relative;
+        }
+        
+        .main-icon::before {
+            content: "A+";
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            font-weight: bold;
+            color: #e63946;
+        }
+
+        .option-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+        }
+
+        .option-text {
+            font-size: 15px;
+            color: #444;
+            font-weight: 500;
+            text-align: right;
+            flex-grow: 1;
+        }
+
+        .radio-dot {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #888;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .option-group.active {
+            border: 2px solid #007bff;
+            background-color: #f0f4ff;
+        }
+        .option-group.active .radio-dot {
+            border-color: #007bff;
+        }
+        .option-group.active .radio-dot::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background-color: #007bff;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .captcha-container {
+            margin: 25px 0 15px;
+            font-size: 15px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .captcha-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .captcha-input {
+            width: 60px;
+            height: 35px;
+            text-align: center;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* حاوية صفحة النتيجة الكاملة */
+        .result-container {
+            display: none;
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            box-sizing: border-box;
+        }
+
+        .title-section {
+            text-align: center;
+            color: #2b3d52;
+            font-size: 26px;
+            margin: 35px 0 10px 0;
+            font-weight: normal;
+            line-height: 1.4;
+            width: 100%;
+        }
+
+        .subtitle-section {
+            text-align: center;
+            color: #1d3557;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 4px;
+            overflow-x: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 14px;
+            min-width: 600px;
+        }
+
+        th {
+            background-color: #343a40;
+            color: #ffffff;
+            padding: 12px 8px;
+            font-weight: normal;
+            border: 1px solid #454d55;
+        }
+
+        td {
+            padding: 12px 8px;
+            border: 1px solid #dee2e6;
+            color: #333;
+        }
+
+        /* خلفيات الصفوف بناءً على النتيجة الفعلية بالصورة */
+        .row-yellow { background-color: #fff3cd; }   /* مقبول ل */
+        .row-red { background-color: #f8d7da; }      /* ضعيف ض */
+        .row-gray { background-color: #e2e3e5; }     /* ر.ت */
+        .row-green { background-color: #d4edda; }    /* جيد جداً ج.ج */
+        .row-blue { background-color: #cce5ff; }     /* جيد ج */
+
+        .bold-name {
+            font-weight: bold;
+        }
+
+        .btn-back {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+            float: left;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-bar">
+        <div class="menu-btn">≡</div>
+        <div class="logo-box">
+            <div class="logo-graphic">
+                <div class="logo-center-e"></div>
+            </div>
+            <div class="logo-text">LEARNING</div>
+            <div class="logo-subtext">الخدمات الإلكترونية</div>
+        </div>
+    </div>
+
+    <div class="search-container" id="searchPage">
+        <div class="main-icon"></div>
+
+        <div class="option-group">
+            <span class="option-text">نتيجة امتحانات نهاية الفصل الدراسي الأول</span>
+            <span class="radio-dot"></span>
+        </div>
+
+        <div class="option-group">
+            <span class="option-text">نتيجة امتحانات منتصف الفصل الدراسي الأول</span>
+            <span class="radio-dot"></span>
+        </div>
+
+        <div class="option-group">
+            <span class="option-text">نتيجة امتحانات منتصف الفصل الدراسي الثاني</span>
+            <span class="radio-dot"></span>
+        </div>
+
+        <div class="option-group active">
+            <span class="option-text">نتيجة امتحانات العام الدراسي و الدور الثاني</span>
+            <span class="radio-dot"></span>
+        </div>
+
+        <div class="captcha-container">
+            برجاء حل المسألة التالية لتحقق من انك لست روبوتًا
+            <div class="captcha-box">
+                <span>5 + 6 = ؟</span>
+                <input type="text" id="captchaAns" class="captcha-input" maxlength="2">
+                <span>الناتج</span>
+            </div>
+        </div>
+
+        <button class="btn-submit" onclick="checkCaptcha()">عرض النتيجة</button>
+        <div class="footer-text">الشروق</div>
+    </div>
+
+    <div class="result-container" id="resultPage">
+        <button class="btn-back" onclick="showSearchPage()">رجوع للبحث</button>
+        
+        <div class="title-section">
+            نتيجة تقييمات الفصل الدراسى الثاني 2025-2026
+        </div>
+        <div class="subtitle-section">
+            التماسات الطلاب
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">الإسم</th>
+                        <th style="width: 35%;">المعهد</th>
+                        <th style="width: 10%;">الفرقة</th>
+                        <th style="width: 15%;">القسم / الشعبة</th>
+                        <th style="width: 15%;">التقدير العام</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold-name">احمد عماد محمد معوض</td>
+                        <td>المعهد العالي للحاسبات وتكنولوجيا المعلومات</td>
+                        <td>الاولى</td>
+                        <td>نظم المعلومات</td>
+                        <td class="bold-name" style="color: #e63946;">راسب</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>مسلسل</th>
+                        <th>إسم المادة</th>
+                        <th>الترم</th>
+                        <th>التقدير</th>
+                        <th>حالة المادة</th>
+                        <th>ملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="row-red">
+                        <td>1</td>
+                        <td class="bold-name">مبادئ الاقتصاد</td>
+                        <td>ترم اول</td>
+                        <td>ض</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-yellow">
+                        <td>2</td>
+                        <td class="bold-name">لغة انجليزية (1)</td>
+                        <td>ترم اول</td>
+                        <td>ل</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-yellow">
+                        <td>3</td>
+                        <td class="bold-name">مبادئ المحاسبة المالية</td>
+                        <td>ترم اول</td>
+                        <td>ل</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-yellow">
+                        <td>4</td>
+                        <td class="bold-name">مبادئ إدارة الأعمال</td>
+                        <td>ترم اول</td>
+                        <td>ل</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-gray">
+                        <td>5</td>
+                        <td class="bold-name">مبادئ القانون</td>
+                        <td>ترم اول</td>
+                        <td>ر.ت</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-green">
+                        <td>6</td>
+                        <td class="bold-name">مقدمة في نظم التشغيل (مقرر إختياري)</td>
+                        <td>ترم ثان</td>
+                        <td>ج.ج</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-yellow">
+                        <td>7</td>
+                        <td class="bold-name">السلوك التنظيمي</td>
+                        <td>ترم ثان</td>
+                        <td>ل</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-yellow">
+                        <td>8</td>
+                        <td class="bold-name">طرق و مهارات الاتصال</td>
+                        <td>ترم ثان</td>
+                        <td>ل</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-red">
+                        <td>9</td>
+                        <td class="bold-name">رياضيات الأعمال</td>
+                        <td>ترم ثان</td>
+                        <td>ض</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-blue">
+                        <td>10</td>
+                        <td class="bold-name">حقوق الأنسان</td>
+                        <td>ترم ثان</td>
+                        <td>ج</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                    <tr class="row-blue">
+                        <td>11</td>
+                        <td class="bold-name">التفكير الابتكارى</td>
+                        <td>ترم ثان</td>
+                        <td>ج</td>
+                        <td>مادة أساسية</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function checkCaptcha() {
+            var ans = document.getElementById('captchaAns').value;
+            if(ans === '11') {
+                document.getElementById('searchPage').style.display = 'none';
+                document.getElementById('resultPage').style.display = 'block';
+                window.scrollTo(0,0);
+            } else {
+                alert('برجاء إدخال ناتج التحقق الصحيح (11)');
+            }
+        }
+
+        function showSearchPage() {
+            document.getElementById('resultPage').style.display = 'none';
+            document.getElementById('searchPage').style.display = 'block';
+            document.getElementById('captchaAns').value = '';
+        }
+    </script>
+</body>
+</html>
